@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missão Principal</title>
+  <style>
+    :root {
+      --white: #ffffff;
+      --rose-50: #fff7fa;
+      --rose-100: #ffe4ec;
+      --rose-200: #ffc7d8;
+      --rose-400: #ff6f9e;
+      --rose-500: #ff4f87;
+      --red-500: #e64260;
+      --red-600: #c72d49;
+      --ink: #401827;
+      --muted: #7a4a5c;
+      --gold: #ffd166;
+      --panel: rgba(255, 255, 255, 0.82);
+      --border: rgba(255, 255, 255, 0.78);
+      --shadow: 0 24px 70px rgba(145, 24, 60, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      overflow-x: hidden;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.92), transparent 26%),
+        radial-gradient(circle at 82% 12%, rgba(255, 231, 239, 0.9), transparent 24%),
+        radial-gradient(circle at 50% 95%, rgba(255, 255, 255, 0.62), transparent 28%),
+        linear-gradient(135deg, #fff9fb 0%, #ffd6e2 42%, #ff8aa8 100%);
+    }
+
+    body.accepted {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.95), transparent 26%),
+        radial-gradient(circle at 84% 16%, rgba(255, 209, 102, 0.38), transparent 24%),
+        linear-gradient(135deg, #fff7fa 0%, #ffd0df 40%, #ff6f9e 100%);
+    }
+
+    button {
+      border: 0;
+      font: inherit;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      padding: 20px 14px;
+    }
+
+    /* Corações leves no fundo, para dar vida sem atrapalhar a leitura. */
+    .ambient-heart {
+      position: fixed;
+      bottom: -40px;
+      z-index: 0;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: clamp(1rem, 3vw, 1.8rem);
+      pointer-events: none;
+      animation: ambientRise linear infinite;
+    }
+
+    .ambient-heart:nth-child(1) { left: 8%; animation-duration: 17s; animation-delay: -3s; }
+    .ambient-heart:nth-child(2) { left: 22%; animation-duration: 20s; animation-delay: -9s; }
+    .ambient-heart:nth-child(3) { left: 43%; animation-duration: 18s; animation-delay: -5s; }
+    .ambient-heart:nth-child(4) { left: 68%; animation-duration: 22s; animation-delay: -12s; }
+    .ambient-heart:nth-child(5) { left: 86%; animation-duration: 19s; animation-delay: -7s; }
+
+    .mission-card {
+      position: relative;
+      display: grid;
+      width: min(100%, 480px);
+      min-height: 620px;
+      overflow: hidden;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .mission-card::before {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      background:
+        linear-gradient(90deg, rgba(255, 79, 135, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(255, 79, 135, 0.08) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 75%);
+    }
+
+    .mission-card::after {
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255, 79, 135, 0.16);
+      border-radius: 20px;
+      pointer-events: none;
+      content: "";
+    }
+
+    .mission-card.glow {
+      animation: cardGlow 1.4s ease-in-out 2;
+    }
+
+    .top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--rose-400);
+      box-shadow: 18px 0 0 var(--gold), 36px 0 0 #ff9ebb;
+    }
+
+    .status-pill {
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 79, 135, 0.18);
+      border-radius: 999px;
+      color: var(--red-600);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .rank-chip {
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: #8f5a00;
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.95), rgba(255, 255, 255, 0.72));
+      box-shadow: 0 8px 22px rgba(255, 209, 102, 0.22);
+      font-size: 0.76rem;
+      font-weight: 950;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .progress-wrap {
+      position: relative;
+      z-index: 2;
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 79, 135, 0.14);
+    }
+
+    .progress-bar {
+      width: 16%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--rose-500), var(--gold));
+      transition: width 0.45s ease;
+    }
+
+    .screen {
+      position: relative;
+      z-index: 2;
+      display: none;
+      min-height: 520px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      padding: 18px 4px 0;
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+
+    .screen.active {
+      display: flex;
+      animation: screenIn 0.42s ease forwards;
+    }
+
+    .badge {
+      align-self: center;
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 79, 135, 0.22);
+      border-radius: 999px;
+      color: var(--red-600);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 8px 24px rgba(232, 66, 96, 0.1);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .icon-orb {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      place-items: center;
+      align-self: center;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 24px;
+      background: linear-gradient(135deg, #ffffff, var(--rose-100));
+      box-shadow: 0 16px 35px rgba(232, 66, 96, 0.16);
+      font-size: 2.2rem;
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    h1 {
+      max-width: 390px;
+      margin: 0 auto;
+      color: var(--red-600);
+      font-size: clamp(1.75rem, 7vw, 2.55rem);
+      line-height: 1.08;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--red-600);
+      font-size: clamp(1.45rem, 6vw, 2rem);
+      line-height: 1.16;
+      text-align: center;
+    }
+
+    p {
+      max-width: 390px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(1rem, 4.2vw, 1.08rem);
+      line-height: 1.58;
+      text-align: center;
+    }
+
+    .narrative p {
+      margin-bottom: 10px;
+    }
+
+    .quest-box,
+    .stats-panel {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid rgba(255, 111, 158, 0.22);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.66);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    }
+
+    .quest-box strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--red-600);
+      font-size: 0.84rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .checklist,
+    .rewards,
+    .stats-list {
+      display: grid;
+      gap: 10px;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li,
+    .rewards li,
+    .stats-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+      padding: 11px 12px;
+      border: 1px solid rgba(255, 111, 158, 0.16);
+      border-radius: 14px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.64);
+      font-size: 0.98rem;
+    }
+
+    .checklist li {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+
+    .checklist.animate li {
+      animation: checklistIn 0.42s ease forwards;
+    }
+
+    .checklist.animate li:nth-child(1) { animation-delay: 0.08s; }
+    .checklist.animate li:nth-child(2) { animation-delay: 0.28s; }
+    .checklist.animate li:nth-child(3) { animation-delay: 0.48s; }
+    .checklist.animate li:nth-child(4) { animation-delay: 0.68s; }
+    .checklist.animate li:nth-child(5) { animation-delay: 0.88s; }
+
+    .check {
+      display: inline-grid;
+      min-width: 26px;
+      height: 26px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--rose-500), var(--red-500));
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    .plus {
+      color: var(--red-500);
+      font-weight: 900;
+    }
+
+    .success-line {
+      min-height: 26px;
+      color: var(--red-600);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      min-width: 150px;
+      min-height: 56px;
+      padding: 15px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 850;
+      touch-action: manipulation;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn::after {
+      position: absolute;
+      inset: -45% -35%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      pointer-events: none;
+      content: "";
+      transform: translateX(-120%) rotate(14deg);
+    }
+
+    .btn:hover::after {
+      animation: buttonShine 0.75s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(232, 66, 96, 0.34);
+      outline-offset: 4px;
+    }
+
+    .btn-primary,
+    .btn-yes {
+      color: var(--white);
+      background: linear-gradient(135deg, var(--rose-500), var(--red-500));
+      box-shadow: 0 12px 28px rgba(232, 66, 96, 0.28);
+    }
+
+    .btn-primary:hover,
+    .btn-yes:hover,
+    .btn-secondary:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn-primary:hover,
+    .btn-yes:hover {
+      box-shadow: 0 18px 32px rgba(232, 66, 96, 0.34);
+    }
+
+    .btn-secondary {
+      color: var(--red-600);
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 0 0 2px rgba(255, 111, 158, 0.2), 0 10px 24px rgba(145, 24, 60, 0.1);
+    }
+
+    .btn-no {
+      position: relative;
+      z-index: 5;
+      color: var(--red-600);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 0 0 2px rgba(255, 111, 158, 0.24), 0 10px 24px rgba(145, 24, 60, 0.1);
+    }
+
+    .btn-no.running {
+      position: fixed;
+      z-index: 80;
+      margin: 0;
+      border: 1px solid rgba(255, 111, 158, 0.36);
+      background: #ffffff;
+      box-shadow: 0 16px 38px rgba(145, 24, 60, 0.25), inset 0 0 0 2px rgba(255, 111, 158, 0.18);
+      transition: left 0.24s ease, top 0.24s ease, transform 0.2s ease;
+    }
+
+    .tease-message {
+      min-height: 25px;
+      color: var(--red-600);
+      font-size: 0.98rem;
+      font-weight: 850;
+      text-align: center;
+    }
+
+    .question-panel,
+    .accepted-panel {
+      width: 100%;
+      gap: 16px;
+    }
+
+    .question-panel {
+      display: grid;
+    }
+
+    .question-panel.no-run {
+      padding-bottom: 76px;
+    }
+
+    .accepted-panel {
+      display: none;
+    }
+
+    .accepted-panel.visible {
+      display: grid;
+      animation: screenIn 0.42s ease forwards;
+    }
+
+    .question-panel.hidden,
+    .hidden {
+      display: none;
+    }
+
+    .stats-panel {
+      display: none;
+      animation: screenIn 0.35s ease forwards;
+    }
+
+    .stats-panel.visible {
+      display: block;
+    }
+
+    .stat-value {
+      color: var(--red-600);
+      font-weight: 900;
+      text-align: right;
+    }
+
+    .confetti,
+    .celebration-heart {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    .confetti {
+      top: -20px;
+      width: 10px;
+      height: 16px;
+      border-radius: 3px;
+      animation: confettiFall linear forwards;
+    }
+
+    .celebration-heart {
+      bottom: -30px;
+      color: rgba(255, 64, 123, 0.86);
+      font-size: 1.4rem;
+      animation: heartRise ease-out forwards;
+    }
+
+    @keyframes screenIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes checklistIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.04); }
+    }
+
+    @keyframes ambientRise {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(20px) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(calc(100vh + 42px)) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes heartRise {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      14% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.55);
+        opacity: 0;
+      }
+    }
+
+    @keyframes cardGlow {
+      0%, 100% {
+        box-shadow: var(--shadow);
+      }
+      50% {
+        box-shadow: 0 26px 80px rgba(232, 66, 96, 0.34), 0 0 0 6px rgba(255, 209, 102, 0.18);
+      }
+    }
+
+    @keyframes buttonShine {
+      to {
+        transform: translateX(120%) rotate(14deg);
+      }
+    }
+
+    @media (min-width: 820px) {
+      .app {
+        padding: 32px;
+      }
+
+      .mission-card {
+        width: min(100%, 760px);
+        min-height: 600px;
+        padding: 28px;
+      }
+
+      .screen {
+        min-height: 500px;
+        padding: 24px 10px 0;
+      }
+
+      .screen[data-screen="2"],
+      .screen[data-screen="3"],
+      .screen[data-screen="4"],
+      .screen[data-screen="5"] {
+        max-width: 620px;
+        margin: 0 auto;
+      }
+
+      .question-panel,
+      .accepted-panel {
+        max-width: 640px;
+        margin: 0 auto;
+      }
+
+      .question-panel {
+        align-content: center;
+      }
+
+      .accepted-panel.visible {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        max-width: 680px;
+      }
+
+      .accepted-panel .badge,
+      .accepted-panel .icon-orb,
+      .accepted-panel h1,
+      .accepted-panel p,
+      .accepted-panel .actions {
+        grid-column: 1 / -1;
+      }
+
+      .accepted-panel .stats-panel.visible {
+        grid-column: 1 / -1;
+      }
+
+      .stats-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stats-list li:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .rewards,
+      .checklist {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .checklist li:last-child,
+      .rewards li:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 470px) {
+      .app {
+        align-items: stretch;
+        padding: 12px;
+      }
+
+      .mission-card {
+        width: 100%;
+        min-height: calc(100svh - 24px);
+        padding: 18px;
+        border-radius: 22px;
+      }
+
+      .screen {
+        min-height: calc(100svh - 120px);
+        gap: 16px;
+        padding-top: 14px;
+      }
+
+      .top-bar {
+        align-items: flex-start;
+      }
+
+      .rank-chip {
+        display: none;
+      }
+
+      .status-pill {
+        max-width: 180px;
+        text-align: right;
+      }
+
+      .quest-box,
+      .stats-panel {
+        padding: 13px;
+      }
+
+      .checklist li,
+      .rewards li,
+      .stats-list li {
+        min-height: 42px;
+        padding: 10px;
+        font-size: 0.95rem;
+      }
+
+      .btn {
+        width: min(100%, 290px);
+        min-height: 58px;
+      }
+
+      .actions {
+        gap: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <span class="ambient-heart">♡</span>
+  <span class="ambient-heart">❤️</span>
+  <span class="ambient-heart">♡</span>
+  <span class="ambient-heart">💗</span>
+  <span class="ambient-heart">♡</span>
+
+  <main class="app">
+    <section class="mission-card" id="mission-card" aria-live="polite">
+      <div class="top-bar" aria-hidden="true">
+        <div class="window-dots"><span></span></div>
+        <div class="rank-chip">RANK S</div>
+        <div class="status-pill" id="status-pill">Sistema de Missão</div>
+      </div>
+
+      <div class="progress-wrap" aria-hidden="true">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <section class="screen active" data-screen="1" data-progress="16">
+        <div class="badge">Nova missão disponível</div>
+        <div class="icon-orb" aria-hidden="true">💌</div>
+        <h1>[NOVA MISSÃO DISPONÍVEL]</h1>
+        <p>Uma missão rara foi encontrada.</p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-next>Aceitar Missão</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="2" data-progress="32">
+        <div class="badge">Análise de requisitos</div>
+        <h2>Verificando requisitos...</h2>
+        <ul class="checklist" id="checklist">
+          <li><span>Gostar de sushi</span><span class="check">✓</span></li>
+          <li><span>Ter um sorriso lindo</span><span class="check">✓</span></li>
+          <li><span>Me fazer rir sem esforço</span><span class="check">✓</span></li>
+          <li><span>Conseguir acompanhar minhas maluquices</span><span class="check">✓</span></li>
+          <li><span>Ter conquistado meu coração sem perceber</span><span class="check">✓</span></li>
+        </ul>
+        <p class="success-line" id="requirements-result"></p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-next>Continuar</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="3" data-progress="48">
+        <div class="badge">Loot especial</div>
+        <h2>Recompensas desbloqueadas</h2>
+        <ul class="rewards">
+          <li><span><span class="plus">+</span> Parceiro de aventuras</span></li>
+          <li><span><span class="plus">+</span> Memes ilimitados</span></li>
+          <li><span><span class="plus">+</span> Suporte técnico vitalício</span></li>
+          <li><span><span class="plus">+</span> Abraços sob demanda</span></li>
+          <li><span><span class="plus">+</span> Companhia para novos capítulos da vida</span></li>
+        </ul>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-next>Continuar</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="4" data-progress="64">
+        <div class="badge">Registro do protagonista</div>
+        <h2>Registro do Protagonista</h2>
+        <div class="quest-box narrative">
+          <p>Depois de alguns capítulos difíceis, algumas escolhas erradas, alguns caminhos inesperados e muitas experiências pelo caminho...</p>
+          <p>o protagonista encontrou alguém que fez os dias ficarem mais leves.</p>
+          <p>Alguém que transformou momentos comuns em memórias especiais.</p>
+          <p>Alguém que fez ele querer continuar escrevendo a própria história.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-next>Continuar</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="5" data-progress="80">
+        <div class="badge">Relatório final</div>
+        <h2>Relatório Final da Missão</h2>
+        <div class="quest-box narrative">
+          <p>Eu poderia ter feito isso de forma normal...</p>
+          <p>Mas como sou um nerd de TI, acabei transformando tudo em um sistema.</p>
+          <p>Então chegou a hora da pergunta principal.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-next>Iniciar Missão Principal</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="6" data-progress="100">
+        <div class="question-panel" id="question-panel">
+          <div class="badge">Missão principal</div>
+          <div class="icon-orb" aria-hidden="true">❤️</div>
+          <h1>MISSÃO PRINCIPAL</h1>
+          <div class="quest-box">
+            <strong>Objetivo</strong>
+            <p>Ser minha namorada ❤️</p>
+          </div>
+          <p>Não prometo perfeição.</p>
+          <p>Mas prometo respeito, parceria, sinceridade e vontade de construir algo bonito ao seu lado.</p>
+          <h2>Você aceita essa missão?</h2>
+          <div class="actions" id="proposal-actions">
+            <button class="btn btn-yes" type="button" id="yes-btn">SIM ❤️</button>
+            <button class="btn btn-no" type="button" id="no-btn">NÃO</button>
+          </div>
+          <p class="tease-message" id="tease-message"></p>
+        </div>
+
+        <div class="accepted-panel" id="accepted-panel">
+          <div class="badge">Missão aceita</div>
+          <div class="icon-orb" aria-hidden="true">💖</div>
+          <h1>MISSÃO ACEITA ❤️</h1>
+          <p>Você acabou de me fazer a pessoa mais feliz do mundo.</p>
+          <p>Prometo cuidar de você, te respeitar, te apoiar e fazer o possível para te ver sorrir todos os dias.</p>
+          <p>Obrigado por aceitar escrever os próximos capítulos dessa história comigo.</p>
+          <div class="actions">
+            <button class="btn btn-secondary" type="button" id="stats-btn">Ver Estatísticas do Relacionamento</button>
+          </div>
+
+          <div class="stats-panel" id="stats-panel">
+            <ul class="stats-list">
+              <li><span>Status:</span><span class="stat-value">Namorando ❤️</span></li>
+              <li><span>Parceiros:</span><span class="stat-value">2</span></li>
+              <li><span>Compatibilidade:</span><span class="stat-value">100%</span></li>
+              <li><span>Chance de felicidade:</span><span class="stat-value">100%</span></li>
+              <li><span>Tempo restante da aventura:</span><span class="stat-value">Infinito ♾️</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    // Controle das telas e do progresso da missão.
+    const screens = document.querySelectorAll(".screen");
+    const nextButtons = document.querySelectorAll("[data-next]");
+    const progressBar = document.getElementById("progress-bar");
+    const statusPill = document.getElementById("status-pill");
+    const checklist = document.getElementById("checklist");
+    const requirementsResult = document.getElementById("requirements-result");
+    const card = document.getElementById("mission-card");
+
+    const questionPanel = document.getElementById("question-panel");
+    const acceptedPanel = document.getElementById("accepted-panel");
+    const proposalActions = document.getElementById("proposal-actions");
+    const yesButton = document.getElementById("yes-btn");
+    const noButton = document.getElementById("no-btn");
+    const teaseMessage = document.getElementById("tease-message");
+    const statsButton = document.getElementById("stats-btn");
+    const statsPanel = document.getElementById("stats-panel");
+
+    const statusLabels = {
+      1: "Missão detectada",
+      2: "Verificando",
+      3: "Recompensas",
+      4: "História",
+      5: "Relatório",
+      6: "Missão principal"
+    };
+
+    const noMessages = [
+      "Tem certeza?",
+      "Pensa com carinho...",
+      "Esse botão está com defeito",
+      "Acho melhor clicar no Sim ❤️",
+      "Última chance antes do meu coração quebrar",
+      "Bug detectado: resposta inválida.",
+      "Escolha incompatível com o roteiro."
+    ];
+
+    let currentScreen = 1;
+    let noMessageIndex = 0;
+    let lastTouchMove = 0;
+    let celebrationStarted = false;
+    let transitionLocked = false;
+
+    function showScreen(screenNumber) {
+      screens.forEach((screen) => {
+        screen.classList.toggle("active", screen.dataset.screen === String(screenNumber));
+      });
+
+      const activeScreen = document.querySelector(`.screen[data-screen="${screenNumber}"]`);
+      progressBar.style.width = `${activeScreen.dataset.progress}%`;
+      statusPill.textContent = statusLabels[screenNumber];
+
+      if (screenNumber === 2) {
+        checklist.classList.remove("animate");
+        requirementsResult.textContent = "";
+        setTimeout(() => checklist.classList.add("animate"), 80);
+        setTimeout(() => {
+          requirementsResult.textContent = "Todos os requisitos foram atendidos.";
+        }, 1450);
+      }
+    }
+
+    nextButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (transitionLocked) return;
+
+        transitionLocked = true;
+        currentScreen += 1;
+        showScreen(currentScreen);
+        setTimeout(() => {
+          transitionLocked = false;
+        }, 460);
+      });
+    });
+
+    function keepInsideViewport(left, top, width, height) {
+      const padding = 12;
+      const maxLeft = window.innerWidth - width - padding;
+      const maxTop = window.innerHeight - height - padding;
+
+      return {
+        left: Math.max(padding, Math.min(left, maxLeft)),
+        top: Math.max(padding, Math.min(top, maxTop))
+      };
+    }
+
+    function overlapsCard(position, width, height, cardRect) {
+      const gap = 10;
+
+      return !(
+        position.left + width < cardRect.left - gap ||
+        position.left > cardRect.right + gap ||
+        position.top + height < cardRect.top - gap ||
+        position.top > cardRect.bottom + gap
+      );
+    }
+
+    function distanceFromPointer(position, width, height, pointerX, pointerY) {
+      return Math.hypot(position.left + width / 2 - pointerX, position.top + height / 2 - pointerY);
+    }
+
+    function randomBetween(min, max) {
+      if (max <= min) return min;
+      return min + Math.random() * (max - min);
+    }
+
+    // Escolhe uma posição visível, preferencialmente ao redor do card para não cobrir a pergunta.
+    function pickNoButtonPosition(rect, event) {
+      const padding = 12;
+      const gap = 14;
+      const cardRect = card.getBoundingClientRect();
+      const pointerX = event.clientX || (event.touches && event.touches[0].clientX) || window.innerWidth / 2;
+      const pointerY = event.clientY || (event.touches && event.touches[0].clientY) || window.innerHeight / 2;
+      const candidates = [];
+
+      const addCandidate = (left, top) => {
+        const position = keepInsideViewport(left, top, rect.width, rect.height);
+
+        if (!overlapsCard(position, rect.width, rect.height, cardRect)) {
+          candidates.push(position);
+        }
+      };
+
+      const minAlignedLeft = Math.max(padding, cardRect.left);
+      const maxAlignedLeft = Math.min(window.innerWidth - rect.width - padding, cardRect.right - rect.width);
+      const minAlignedTop = Math.max(padding, cardRect.top);
+      const maxAlignedTop = Math.min(window.innerHeight - rect.height - padding, cardRect.bottom - rect.height);
+
+      if (cardRect.top - rect.height - gap >= padding) {
+        addCandidate(randomBetween(minAlignedLeft, maxAlignedLeft), cardRect.top - rect.height - gap);
+      }
+
+      if (cardRect.bottom + rect.height + gap <= window.innerHeight - padding) {
+        addCandidate(randomBetween(minAlignedLeft, maxAlignedLeft), cardRect.bottom + gap);
+      }
+
+      if (cardRect.left - rect.width - gap >= padding) {
+        addCandidate(cardRect.left - rect.width - gap, randomBetween(minAlignedTop, maxAlignedTop));
+      }
+
+      if (cardRect.right + rect.width + gap <= window.innerWidth - padding) {
+        addCandidate(cardRect.right + gap, randomBetween(minAlignedTop, maxAlignedTop));
+      }
+
+      if (candidates.length === 0) {
+        const reservedBottom = window.innerHeight - rect.height - padding;
+        const readableBottom = cardRect.bottom - rect.height - 18;
+
+        candidates.push(
+          keepInsideViewport(randomBetween(padding, window.innerWidth - rect.width - padding), Math.min(reservedBottom, readableBottom), rect.width, rect.height),
+          keepInsideViewport(randomBetween(padding, window.innerWidth - rect.width - padding), padding, rect.width, rect.height)
+        );
+      }
+
+      candidates.sort((first, second) => {
+        return distanceFromPointer(second, rect.width, rect.height, pointerX, pointerY) -
+          distanceFromPointer(first, rect.width, rect.height, pointerX, pointerY);
+      });
+
+      return candidates[0];
+    }
+
+    function moveNoButton(event) {
+      event.preventDefault();
+
+      if (event.type === "click" && Date.now() - lastTouchMove < 450) return;
+      if (event.type === "touchstart" || event.type === "pointerdown") lastTouchMove = Date.now();
+
+      questionPanel.classList.add("no-run");
+
+      const rect = noButton.getBoundingClientRect();
+      const position = pickNoButtonPosition(rect, event);
+
+      if (!noButton.classList.contains("running")) {
+        noButton.style.width = `${rect.width}px`;
+        document.body.appendChild(noButton);
+      }
+
+      noButton.classList.add("running");
+      noButton.style.left = `${position.left}px`;
+      noButton.style.top = `${position.top}px`;
+      teaseMessage.textContent = noMessages[noMessageIndex % noMessages.length];
+      noMessageIndex += 1;
+    }
+
+    function createConfettiPiece() {
+      const confetti = document.createElement("span");
+      const colors = ["#ff4f87", "#e64260", "#ffd166", "#ffffff", "#ff9ebb"];
+
+      confetti.className = "confetti";
+      confetti.style.left = `${Math.random() * 100}vw`;
+      confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.animationDuration = `${2.3 + Math.random() * 1.9}s`;
+      confetti.style.animationDelay = `${Math.random() * 0.45}s`;
+      document.body.appendChild(confetti);
+
+      setTimeout(() => confetti.remove(), 4800);
+    }
+
+    function createCelebrationHeart() {
+      const heart = document.createElement("span");
+
+      heart.className = "celebration-heart";
+      heart.textContent = Math.random() > 0.5 ? "❤️" : "💗";
+      heart.style.left = `${8 + Math.random() * 84}vw`;
+      heart.style.animationDuration = `${3.3 + Math.random() * 2.3}s`;
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6200);
+    }
+
+    function startCelebration() {
+      if (celebrationStarted) return;
+      celebrationStarted = true;
+
+      document.body.classList.add("accepted");
+      card.classList.add("glow");
+
+      for (let index = 0; index < 90; index += 1) {
+        setTimeout(createConfettiPiece, index * 20);
+      }
+
+      for (let index = 0; index < 30; index += 1) {
+        setTimeout(createCelebrationHeart, index * 120);
+      }
+    }
+
+    noButton.addEventListener("mouseenter", moveNoButton);
+    noButton.addEventListener("touchstart", moveNoButton, { passive: false });
+    noButton.addEventListener("click", moveNoButton);
+
+    yesButton.addEventListener("click", () => {
+      noButton.classList.add("hidden");
+      proposalActions.classList.add("hidden");
+      questionPanel.classList.add("hidden");
+      acceptedPanel.classList.add("visible");
+      statusPill.textContent = "Missão aceita";
+      startCelebration();
+    });
+
+    statsButton.addEventListener("click", () => {
+      statsPanel.classList.add("visible");
+      statsButton.classList.add("hidden");
+    });
+
+    window.addEventListener("resize", () => {
+      if (!noButton.classList.contains("running")) return;
+
+      const rect = noButton.getBoundingClientRect();
+      const position = keepInsideViewport(rect.left, rect.top, rect.width, rect.height);
+      noButton.style.left = `${position.left}px`;
+      noButton.style.top = `${position.top}px`;
+    });
+  </script>
+</body>
+</html>
